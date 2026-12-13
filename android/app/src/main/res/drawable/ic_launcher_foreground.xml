@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A house with four small windows: all the apps under one roof. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,30 L80,52 L75,52 L75,78 L33,78 L33,52 L28,52 Z" />
+    <path
+        android:fillColor="#2F6F5E"
+        android:pathData="M42,55 h9 v9 h-9 z M57,55 h9 v9 h-9 z M42,67 h9 v9 h-9 z M57,67 h9 v9 h-9 z" />
+</vector>

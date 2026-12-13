@@ -1,0 +1,50 @@
+plugins {
+    id "com.android.application"
+}
+
+// Version comes from the cloud build (run number), so every APK is newer than the last.
+def buildNumber = (System.getenv("BUILD_NUMBER") ?: "1").toInteger()
+
+android {
+    namespace "com.baktana.home"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.baktana.home"
+        minSdk 26
+        targetSdk 35
+        versionCode buildNumber
+        versionName "1.0.${buildNumber}"
+    }
+
+    signingConfigs {
+        // A fixed key, so a new version installs over the old one and keeps the settings.
+        fixed {
+            storeFile rootProject.file("signing/home.keystore")
+            storePassword "home-public"
+            keyAlias "home"
+            keyPassword "home-public"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.fixed
+        }
+    }
+
+    lint {
+        checkReleaseBuilds false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // FileProvider, to hand a downloaded APK to the phone's installer.
+    implementation "androidx.core:core:1.13.1"
+}

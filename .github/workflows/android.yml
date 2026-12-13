@@ -1,0 +1,55 @@
+name: Home app
+
+# Builds the hub app and publishes the APK as the "latest" release (Home.apk).
+# Pull requests only build, so a broken build shows up before merging.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+
+      - name: Build APK
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: gradle -p android assembleRelease --no-daemon
+
+      - name: Collect APK
+        run: cp android/app/build/outputs/apk/release/app-release.apk Home.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Home-apk
+          path: Home.apk
+
+      - name: Publish release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest Home.apk \
+            --target "${{ github.sha }}" \
+            --title "הבית (גרסה 1.0.${{ github.run_number }})" \
+            --notes "build:${{ github.run_number }} · להתקנה: פותחים את הדף הזה בטלפון, מורידים את Home.apk ופותחים אותו. בפעם הראשונה אנדרואיד יבקש לאשר התקנה ממקור לא ידוע."

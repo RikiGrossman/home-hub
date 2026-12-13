@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>הבית</title>
+<style>
+  :root {
+    --paper: #F5F2EC; --card: #FFFFFF; --ink: #1F2A26; --muted: #6B7570;
+    --brand: #2F6F5E; --brand-soft: #E3EFEA; --warn: #B4591F; --warn-soft: #FBEADF; --line: #E6E1D8;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font: 16px/1.45 system-ui, "Segoe UI", Roboto, Arial, sans-serif; }
+  header { padding: 22px 18px 6px; }
+  h1 { margin: 0; font-size: 26px; }
+  .sub { color: var(--muted); font-size: 14px; margin-top: 2px; }
+  .people { display: flex; gap: 8px; margin: 14px 0 4px; }
+  .chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px;
+          padding: 7px 16px; font: inherit; font-size: 15px; color: var(--ink); }
+  .chip.on { background: var(--brand); color: #fff; border-color: var(--brand); }
+  main { padding: 6px 14px 40px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 18px 4px 8px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .app { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px;
+         display: flex; flex-direction: column; gap: 6px; min-height: 140px; }
+  .app .top { display: flex; align-items: center; gap: 10px; }
+  .icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+          font-size: 22px; flex: none; }
+  .name { font-weight: 700; font-size: 16px; }
+  .desc { color: var(--muted); font-size: 13px; flex: 1; }
+  .state { font-size: 12px; color: var(--muted); }
+  .state.new { color: var(--warn); font-weight: 600; }
+  .btns { display: flex; gap: 6px; }
+  button.act { flex: 1; border: 0; border-radius: 12px; padding: 9px 6px; font: inherit; font-size: 14px;
+               font-weight: 600; background: var(--brand-soft); color: var(--brand); }
+  button.act.main { background: var(--brand); color: #fff; }
+  button.act.upd { background: var(--warn-soft); color: var(--warn); }
+  button.act:disabled { opacity: .5; }
+  .app.off { opacity: .55; }
+  .links { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 4px 14px; }
+  .link { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .link:last-child { border-bottom: 0; }
+  .link .arrow { color: var(--brand); font-weight: 700; white-space: nowrap; }
+  .link .what { font-size: 14px; }
+  .link .note { font-size: 12px; color: var(--muted); }
+  .edit { display: block; margin: 22px auto 0; background: none; border: 0; color: var(--brand);
+          font: inherit; font-size: 14px; text-decoration: underline; }
+  .pick { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+  .pick input { width: 20px; height: 20px; accent-color: var(--brand); }
+  .foot { text-align: center; color: var(--muted); font-size: 12px; margin-top: 18px; }
+  .empty { color: var(--muted); font-size: 14px; padding: 10px 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>הבית</h1>
+  <div class="sub" id="hello">כל האפליקציות שלנו במקום אחד</div>
+  <div class="people" id="people"></div>
+</header>
+<main>
+  <h2>האפליקציות</h2>
+  <div class="grid" id="apps"></div>
+  <h2>מה מחובר למה</h2>
+  <div class="links" id="links"></div>
+  <button class="edit" id="edit">בחירת אפליקציות</button>
+  <div class="foot" id="foot"></div>
+</main>
+
+<script>
+// ---------- The family's apps ----------
+// Each app: where its newest version is published, and who uses it by default.
+const SUPA = 'https://kfwjenyihmnjjbdnqcvs.supabase.co/storage/v1/object/public/app-releases/';
+const GH = 'https://api.github.com/repos/baktanaenglish-hub/';
+
+const APPS = [
+  { id: 'yachad', name: 'יחד', desc: 'קניות, מטלות ויומן משותף', icon: '🏠', color: '#FCE4DC',
+    pkg: 'com.yachad.app', people: ['riki', 'yoel'],
+    release: { kind: 'json', url: SUPA + 'version.json', field: 'version', apk: SUPA + 'yachad.apk' } },
+  { id: 'clubit', name: 'Club it', desc: 'הטבות וקופונים', icon: '🎟️', color: '#FFF0D6',
+    pkg: 'com.baktana.clubit', people: ['riki', 'yoel'],
+    release: { kind: 'github', repo: 'Club-it', tag: 'app-latest', apk: 'ClubIt.apk' } },
+  { id: 'goals', name: 'היום שלי', desc: 'יעדים ומשימות', icon: '✅', color: '#E3EFEA',
+    pkg: 'com.mytasks.app', people: ['riki'],
+    release: { kind: 'github', repo: 'my-task', tag: 'latest', apk: 'MyTasks.apk', versionJson: true } },
+  { id: 'sport', name: 'אימון קצר', desc: 'אימונים ומתכונים', icon: '💪', color: '#E4ECFB',
+    pkg: 'com.baktana.shortworkout', people: ['riki'],
+    release: { kind: 'github', repo: 'Sport-', tag: 'latest', apk: 'short-workout.apk' } },
+  { id: 'sprout', name: 'Sprout', desc: 'לימוד אנגלית', icon: '🌱', color: '#EAF5DD',
+    pkg: 'com.baktana.english.sideload', people: ['riki'],
+    release: { kind: 'github', repo: 'baktana-english', tag: 'android-latest', apk: 'BaktanaEnglish.apk', versionJson: true } },
+  { id: 'nutrition', name: 'התזונאי', desc: 'האפליקציה של יואל. תתווסף כשתהיה גישה אליה', icon: '🥗', color: '#F1E8F7',
+    pkg: null, people: ['riki', 'yoel'], release: null },
+];
+
+// The hub itself, so it can offer its own updates.
+const SELF = { id: 'home', name: 'הבית', pkg: 'com.baktana.home',
+  release: { kind: 'github', repo: 'home-hub', tag: 'latest', apk: 'Home.apk' } };
+
+// Links that already work between the apps, and ones planned.
+const LINKS = [
+  { from: 'אימון קצר', to: 'היום שלי', what: 'אימון שסיימת נכנס כמשימה ביעדים', live: true, people: ['riki'] },
+  { from: 'Club it', to: 'יחד', what: 'הטבה שבחרת נכנסת לרשימת הקניות המשותפת', live: false, people: ['riki', 'yoel'] },
+  { from: 'Sprout', to: 'היום שלי', what: 'שיעור אנגלית של היום מסומן ביעדים', live: false, people: ['riki'] },
+];
+
+const PEOPLE = [{ id: 'riki', name: 'ריקי' }, { id: 'yoel', name: 'יואל' }];
+
+// ---------- Saved on this phone ----------
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('home.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { localStorage.setItem('home.' + k, JSON.stringify(v)); },
+};
+let person = store.get('person', 'riki');
+let editing = false;
+
+function shown(app) {
+  const custom = store.get('shown.' + person, null);
+  return custom ? custom.includes(app.id) : app.people.includes(person);
+}
+
+// ---------- Talking to the Android side ----------
+const native = window.Hub || null;
+const waiting = {};
+let seq = 0;
+window.hubDone = (id, ok, text) => { const f = waiting[id]; delete waiting[id]; if (f) f(ok, text); };
+function fetchText(url) {
+  return new Promise((resolve, reject) => {
+    if (!native) { fetch(url, { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject(r.status)).then(resolve, reject); return; }
+    const id = 'r' + (++seq);
+    waiting[id] = (ok, text) => ok ? resolve(text) : reject(text);
+    native.fetch(url, id);
+  });
+}
+function installed(pkg) {
+  if (!native || !pkg) return null;
+  const v = native.installed(pkg);
+  return v === '' ? null : Number(v);
+}
+
+// ---------- Newest versions (kept for 15 minutes) ----------
+const latest = store.get('latest', {});
+async function readLatest(app) {
+  const r = app.release;
+  if (!r) return null;
+  const cached = latest[app.id];
+  if (cached && Date.now() - cached.at < 15 * 60 * 1000) return cached;
+  let info = null;
+  if (r.kind === 'json') {
+    const j = JSON.parse(await fetchText(r.url + '?t=' + Date.now()));
+    info = { version: Number(j[r.field]) || 0, apk: r.apk };
+  } else {
+    const rel = JSON.parse(await fetchText(GH + r.repo + '/releases/tags/' + r.tag));
+    const assets = rel.assets || [];
+    const apk = assets.find(a => a.name === r.apk);
+    let version = 0;
+    const m = /build:(\d+)/.exec(rel.body || '') || /1\.0\.(\d+)/.exec(rel.name || '');
+    if (m) version = Number(m[1]);
+    const vj = assets.find(a => a.name === 'version.json');
+    if (!version && r.versionJson && vj) {
+      const j = JSON.parse(await fetchText(vj.browser_download_url));
+      version = Number(j.versionCode) || 0;
+    }
+    info = { version, apk: apk ? apk.browser_download_url : null };
+  }
+  info.at = Date.now();
+  latest[app.id] = info;
+  store.set('latest', latest);
+  return info;
+}
+
+// ---------- Drawing ----------
+const $ = id => document.getElementById(id);
+
+function drawPeople() {
+  $('people').innerHTML = '';
+  PEOPLE.forEach(p => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (p.id === person ? ' on' : '');
+    b.textContent = p.name;
+    b.onclick = () => { person = p.id; store.set('person', person); draw(); };
+    $('people').appendChild(b);
+  });
+  $('hello').textContent = 'שלום ' + PEOPLE.find(p => p.id === person).name + ', כל האפליקציות במקום אחד';
+}
+
+function tile(app) {
+  const el = document.createElement('div');
+  el.className = 'app';
+  el.innerHTML =
+    '<div class="top"><div class="icon" style="background:' + app.color + '">' + app.icon + '</div>' +
+    '<div class="name"></div></div><div class="desc"></div><div class="state"></div><div class="btns"></div>';
+  el.querySelector('.name').textContent = app.name;
+  el.querySelector('.desc').textContent = app.desc;
+  const state = el.querySelector('.state');
+  const btns = el.querySelector('.btns');
+
+  if (editing) {
+    el.classList.toggle('off', !shown(app));
+    btns.innerHTML = '<label class="pick"><input type="checkbox"> להציג אצל ' + PEOPLE.find(p => p.id === person).name + '</label>';
+    const cb = btns.querySelector('input');
+    cb.checked = shown(app);
+    cb.onchange = () => {
+      const ids = APPS.filter(a => a.id === app.id ? cb.checked : shown(a)).map(a => a.id);
+      store.set('shown.' + person, ids);
+      el.classList.toggle('off', !cb.checked);
+    };
+    return el;
+  }
+
+  if (!app.pkg) { state.textContent = 'בקרוב'; return el; }
+  const have = installed(app.pkg);
+
+  const button = (text, cls, onclick) => {
+    const b = document.createElement('button');
+    b.className = 'act ' + cls; b.textContent = text; b.onclick = onclick;
+    btns.appendChild(b); return b;
+  };
+
+  if (have != null) {
+    button('פתיחה', 'main', () => { if (!native.open(app.pkg)) alert('לא הצלחתי לפתוח את ' + app.name); });
+    state.textContent = 'מותקנת';
+  } else {
+    state.textContent = native ? 'לא מותקנת בטלפון הזה' : '';
+  }
+
+  readLatest(app).then(info => {
+    if (!info || !info.apk) return;
+    if (have == null) {
+      button('התקנה', 'main', () => native && native.install(info.apk, app.name));
+    } else if (info.version > have) {
+      state.textContent = 'יש גרסה חדשה';
+      state.classList.add('new');
+      button('עדכון', 'upd', () => native.install(info.apk, app.name));
+    }
+  }).catch(() => {
+    if (have == null) state.textContent = 'לא מותקנת, ולא הצלחתי לבדוק גרסה';
+  });
+  return el;
+}
+
+function drawApps() {
+  const box = $('apps');
+  box.innerHTML = '';
+  const list = editing ? APPS : APPS.filter(shown);
+  if (!list.length) box.innerHTML = '<div class="empty">אין אפליקציות להצגה. אפשר לבחור למטה.</div>';
+  list.forEach(a => box.appendChild(tile(a)));
+}
+
+function drawLinks() {
+  const box = $('links');
+  box.innerHTML = '';
+  LINKS.filter(l => l.people.includes(person)).forEach(l => {
+    const row = document.createElement('div');
+    row.className = 'link';
+    row.innerHTML = '<div class="arrow"></div><div><div class="what"></div><div class="note"></div></div>';
+    row.querySelector('.arrow').textContent = l.from + ' ← ' + l.to;
+    row.querySelector('.what').textContent = l.what;
+    row.querySelector('.note').textContent = l.live ? 'פועל' : 'רעיון לשלב הבא';
+    box.appendChild(row);
+  });
+}
+
+function drawSelf() {
+  const have = installed(SELF.pkg);
+  $('foot').textContent = have ? 'הבית, גרסה 1.0.' + have : '';
+  if (!have) return;
+  readLatest(SELF).then(info => {
+    if (!info || !info.apk || info.version <= have) return;
+    const b = document.createElement('button');
+    b.className = 'edit'; b.textContent = 'יש גרסה חדשה של הבית, לעדכן';
+    b.onclick = () => native.install(info.apk, 'הבית');
+    $('foot').after(b);
+  }).catch(() => {});
+}
+
+function draw() {
+  drawPeople();
+  drawApps();
+  drawLinks();
+  $('edit').textContent = editing ? 'סיום' : 'בחירת אפליקציות';
+}
+
+$('edit').onclick = () => { editing = !editing; draw(); };
+window.hubResume = () => { if (!editing) drawApps(); };
+draw();
+drawSelf();
+</script>
+</body>
+</html>
