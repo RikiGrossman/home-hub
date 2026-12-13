@@ -43,8 +43,8 @@ public class MainActivity extends Activity {
 
     /** Where release info and APKs may come from. */
     static boolean allowedUrl(String url) {
-        return url != null && (url.startsWith("https://api.github.com/repos/baktanaenglish-hub/")
-                || url.startsWith("https://github.com/baktanaenglish-hub/")
+        return url != null && (url.startsWith("https://api.github.com/repos/RikiGrossman/")
+                || url.startsWith("https://github.com/RikiGrossman/")
                 || url.startsWith("https://kfwjenyihmnjjbdnqcvs.supabase.co/storage/v1/object/public/app-releases/"));
     }
 

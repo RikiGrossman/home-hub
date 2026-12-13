@@ -14,7 +14,7 @@
 | אפליקציה | חבילה | גרסה אחרונה |
 |---|---|---|
 | יחד | com.yachad.app | Supabase Storage, app-releases/version.json |
-| Club it | com.baktana.clubit | Club-it, release app-latest |
+| Club it | com.baktana.clubit | RikiGrossman/Club-it, release app-latest |
 | היום שלי | com.mytasks.app | my-task, release latest |
 | אימון קצר | com.baktana.shortworkout | Sport-, release latest |
 | Sprout | com.baktana.english.sideload | baktana-english, release android-latest |
