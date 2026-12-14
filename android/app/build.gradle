@@ -7,7 +7,7 @@ def buildNumber = (System.getenv("BUILD_NUMBER") ?: "1").toInteger()
 
 android {
     namespace "com.baktana.home"
-    compileSdk 35
+    compileSdk 36
 
     defaultConfig {
         applicationId "com.baktana.home"
@@ -43,6 +43,8 @@ android {
         play {
             dimension "store"
             applicationIdSuffix ".play"
+            // Google Play requires the newest target API for new apps.
+            targetSdk 36
             buildConfigField "boolean", "PLAY_STORE", "true"
         }
     }
