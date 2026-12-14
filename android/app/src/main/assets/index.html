@@ -75,19 +75,19 @@ const GH = 'https://api.github.com/repos/RikiGrossman/';
 
 const APPS = [
   { id: 'yachad', name: 'יחד', desc: 'קניות, מטלות ויומן משותף', icon: '🏠', color: '#FCE4DC',
-    pkg: 'com.yachad.app', people: ['riki', 'yoel'],
+    pkg: 'com.yachad.app', playPkg: 'com.baktana.yachad', people: ['riki', 'yoel'],
     release: { kind: 'json', url: SUPA + 'version.json', field: 'version', apk: SUPA + 'yachad.apk' } },
   { id: 'clubit', name: 'Club it', desc: 'הטבות וקופונים', icon: '🎟️', color: '#FFF0D6',
-    pkg: 'com.baktana.clubit', people: ['riki', 'yoel'],
+    pkg: 'com.baktana.clubit', playPkg: 'com.baktana.clubit.play', people: ['riki', 'yoel'],
     release: { kind: 'github', repo: 'Club-it', tag: 'app-latest', apk: 'ClubIt.apk' } },
   { id: 'goals', name: 'היום שלי', desc: 'יעדים ומשימות', icon: '✅', color: '#E3EFEA',
-    pkg: 'com.mytasks.app', people: ['riki'],
+    pkg: 'com.mytasks.app', playPkg: 'com.mytasks.app.play', people: ['riki'],
     release: { kind: 'github', repo: 'my-task', tag: 'latest', apk: 'MyTasks.apk', versionJson: true } },
   { id: 'sport', name: 'אימון קצר', desc: 'אימונים ומתכונים', icon: '💪', color: '#E4ECFB',
-    pkg: 'com.baktana.shortworkout', people: ['riki'],
+    pkg: 'com.baktana.shortworkout', playPkg: 'com.baktana.shortworkout.play', people: ['riki'],
     release: { kind: 'github', repo: 'Sport-', tag: 'latest', apk: 'short-workout.apk' } },
   { id: 'sprout', name: 'Sprout', desc: 'לימוד אנגלית', icon: '🌱', color: '#EAF5DD',
-    pkg: 'com.baktana.english.sideload', people: ['riki'],
+    pkg: 'com.baktana.english.sideload', playPkg: 'com.baktana.english', people: ['riki'],
     release: { kind: 'github', repo: 'baktana-english', tag: 'android-latest', apk: 'BaktanaEnglish.apk', versionJson: true } },
   { id: 'nutrition', name: 'התזונאי', desc: 'האפליקציה של יואל. תתווסף כשתהיה גישה אליה', icon: '🥗', color: '#F1E8F7',
     pkg: null, people: ['riki', 'yoel'], release: null },
@@ -121,6 +121,10 @@ function shown(app) {
 
 // ---------- Talking to the Android side ----------
 const native = window.Hub || null;
+// The Google Play edition opens the Play editions of the apps and sends to the Play Store to install;
+// Play does the updating, so it reads no releases.
+const PLAY = !!(native && native.isPlay && native.isPlay());
+if (PLAY) APPS.forEach(a => { if (a.pkg) a.pkg = a.playPkg || a.pkg; });
 const waiting = {};
 let seq = 0;
 window.hubDone = (id, ok, text) => { const f = waiting[id]; delete waiting[id]; if (f) f(ok, text); };
@@ -224,6 +228,11 @@ function tile(app) {
     state.textContent = native ? 'לא מותקנת בטלפון הזה' : '';
   }
 
+  if (PLAY) {
+    if (have == null) button('התקנה מהחנות', 'main', () => native.openStore(app.pkg));
+    return el;
+  }
+
   readLatest(app).then(info => {
     if (!info || !info.apk) return;
     if (have == null) {
@@ -262,9 +271,9 @@ function drawLinks() {
 }
 
 function drawSelf() {
-  const have = installed(SELF.pkg);
+  const have = installed(PLAY ? 'com.baktana.home.play' : SELF.pkg);
   $('foot').textContent = have ? 'הבית, גרסה 1.0.' + have : '';
-  if (!have) return;
+  if (!have || PLAY) return;
   readLatest(SELF).then(info => {
     if (!info || !info.apk || info.version <= have) return;
     const b = document.createElement('button');

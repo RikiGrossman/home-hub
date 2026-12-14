@@ -39,7 +39,13 @@ public class MainActivity extends Activity {
             "com.baktana.shortworkout",
             "com.baktana.english.sideload",
             "com.baktana.english",
-            "com.baktana.home"));
+            "com.baktana.home",
+            // Google Play editions
+            "com.baktana.yachad",
+            "com.baktana.clubit.play",
+            "com.mytasks.app.play",
+            "com.baktana.shortworkout.play",
+            "com.baktana.home.play"));
 
     /** Where release info and APKs may come from. */
     static boolean allowedUrl(String url) {
@@ -80,7 +86,7 @@ public class MainActivity extends Activity {
             }
         });
 
-        installer = new Installer(this);
+        if (!BuildConfig.PLAY_STORE) installer = new Installer(this);
         web.addJavascriptInterface(new Bridge(), "Hub");
         web.loadUrl(HOME);
     }
@@ -88,7 +94,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        installer.onResume();
+        if (installer != null) installer.onResume();
         // Back from an app or from the installer: show what is installed now.
         if (web != null) web.evaluateJavascript("window.hubResume && hubResume()", null);
     }
@@ -141,11 +147,32 @@ public class MainActivity extends Activity {
             }).start();
         }
 
-        /** Downloads an app's APK and hands it to the phone's installer. */
+        /** Downloads an app's APK and hands it to the phone's installer (not in the Play edition). */
         @JavascriptInterface
         public void install(String url, String label) {
-            if (!allowedUrl(url)) return;
+            if (installer == null || !allowedUrl(url)) return;
             runOnUiThread(() -> installer.start(url, label));
+        }
+
+        /** True in the Google Play edition: apps come from the Play Store, not from GitHub. */
+        @JavascriptInterface
+        public boolean isPlay() {
+            return BuildConfig.PLAY_STORE;
+        }
+
+        /** Opens an app's page in the Play Store. */
+        @JavascriptInterface
+        public void openStore(String pkg) {
+            if (!APPS.contains(pkg)) return;
+            Uri market = Uri.parse("market://details?id=" + pkg);
+            Uri web = Uri.parse("https://play.google.com/store/apps/details?id=" + pkg);
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, market));
+                } catch (ActivityNotFoundException e) {
+                    try { startActivity(new Intent(Intent.ACTION_VIEW, web)); } catch (ActivityNotFoundException ignored) { }
+                }
+            });
         }
     }
 

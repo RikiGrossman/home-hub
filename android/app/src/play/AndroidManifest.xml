@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google Play edition: no installing from outside Play, and it may see the Play editions of the apps. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" tools:node="remove" />
+    <queries>
+        <package android:name="com.baktana.yachad" />
+        <package android:name="com.baktana.clubit.play" />
+        <package android:name="com.mytasks.app.play" />
+        <package android:name="com.baktana.shortworkout.play" />
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="market" />
+        </intent>
+    </queries>
+    <application>
+        <provider android:name="androidx.core.content.FileProvider" tools:node="remove" />
+    </application>
+</manifest>
