@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>הבית</title>
+<title>בקטנה</title>
 <style>
   :root {
     --paper: #F5F2EC; --card: #FFFFFF; --ink: #1F2A26; --muted: #6B7570;
@@ -54,9 +54,8 @@
 </head>
 <body>
 <header>
-  <h1>הבית</h1>
-  <div class="sub" id="hello">כל האפליקציות שלנו במקום אחד</div>
-  <div class="people" id="people"></div>
+  <h1 id="title">בקטנה</h1>
+  <div class="sub" id="hello">כל האפליקציות במקום אחד</div>
 </header>
 <main>
   <h2>האפליקציות</h2>
@@ -73,54 +72,55 @@
 const SUPA = 'https://kfwjenyihmnjjbdnqcvs.supabase.co/storage/v1/object/public/app-releases/';
 const GH = 'https://api.github.com/repos/RikiGrossman/';
 
+// pkg: the app as installed from the APK on GitHub. playPkg: its Google Play edition, once it is published there
+// (add it here and the Play edition of this hub offers a download button; until then it says "בקרוב").
 const APPS = [
   { id: 'yachad', name: 'יחד', desc: 'קניות, מטלות ויומן משותף', icon: '🏠', color: '#FCE4DC',
-    pkg: 'com.yachad.app', people: ['riki', 'yoel'],
+    pkg: 'com.yachad.app',
     release: { kind: 'json', url: SUPA + 'version.json', field: 'version', apk: SUPA + 'yachad.apk' } },
   { id: 'clubit', name: 'Club it', desc: 'הטבות וקופונים', icon: '🎟️', color: '#FFF0D6',
-    pkg: 'com.baktana.clubit', people: ['riki', 'yoel'],
+    pkg: 'com.baktana.clubit', playPkg: 'com.baktana.clubit.play',
     release: { kind: 'github', repo: 'Club-it', tag: 'app-latest', apk: 'ClubIt.apk' } },
   { id: 'goals', name: 'היום שלי', desc: 'יעדים ומשימות', icon: '✅', color: '#E3EFEA',
-    pkg: 'com.mytasks.app', people: ['riki'],
+    pkg: 'com.mytasks.app',
     release: { kind: 'github', repo: 'my-task', tag: 'latest', apk: 'MyTasks.apk', versionJson: true } },
   { id: 'sport', name: 'אימון קצר', desc: 'אימונים ומתכונים', icon: '💪', color: '#E4ECFB',
-    pkg: 'com.baktana.shortworkout', people: ['riki'],
+    pkg: 'com.baktana.shortworkout',
     release: { kind: 'github', repo: 'Sport-', tag: 'latest', apk: 'short-workout.apk' } },
   { id: 'sprout', name: 'Sprout', desc: 'לימוד אנגלית', icon: '🌱', color: '#EAF5DD',
-    pkg: 'com.baktana.english.sideload', people: ['riki'],
+    pkg: 'com.baktana.english.sideload',
     release: { kind: 'github', repo: 'baktana-english', tag: 'android-latest', apk: 'BaktanaEnglish.apk', versionJson: true } },
-  { id: 'nutrition', name: 'התזונאי', desc: 'האפליקציה של יואל. תתווסף כשתהיה גישה אליה', icon: '🥗', color: '#F1E8F7',
-    pkg: null, people: ['riki', 'yoel'], release: null },
 ];
 
 // The hub itself, so it can offer its own updates.
 const SELF = { id: 'home', name: 'הבית', pkg: 'com.baktana.home',
+  // (the sideload edition only: the Play edition is updated by Google Play)
   release: { kind: 'github', repo: 'home-hub', tag: 'latest', apk: 'Home.apk' } };
 
 // Links that already work between the apps, and ones planned.
 const LINKS = [
-  { from: 'אימון קצר', to: 'היום שלי', what: 'אימון שסיימת נכנס כמשימה ביעדים', live: true, people: ['riki'] },
-  { from: 'Club it', to: 'יחד', what: 'הטבה שבחרת נכנסת לרשימת הקניות המשותפת', live: false, people: ['riki', 'yoel'] },
-  { from: 'Sprout', to: 'היום שלי', what: 'שיעור אנגלית של היום מסומן ביעדים', live: false, people: ['riki'] },
+  { from: 'אימון קצר', to: 'היום שלי', what: 'אימון שסיימת נכנס כמשימה ביעדים', live: true },
+  { from: 'Club it', to: 'יחד', what: 'הטבה שבחרת נכנסת לרשימת הקניות המשותפת', live: false },
+  { from: 'Sprout', to: 'היום שלי', what: 'שיעור אנגלית של היום מסומן ביעדים', live: false },
 ];
-
-const PEOPLE = [{ id: 'riki', name: 'ריקי' }, { id: 'yoel', name: 'יואל' }];
 
 // ---------- Saved on this phone ----------
 const store = {
   get(k, d) { try { const v = localStorage.getItem('home.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { localStorage.setItem('home.' + k, JSON.stringify(v)); },
 };
-let person = store.get('person', 'riki');
 let editing = false;
 
+// Everyone sees every app, and hides the ones they do not use (saved on this phone).
 function shown(app) {
-  const custom = store.get('shown.' + person, null);
-  return custom ? custom.includes(app.id) : app.people.includes(person);
+  const custom = store.get('shown', null);
+  return custom ? custom.includes(app.id) : true;
 }
 
 // ---------- Talking to the Android side ----------
 const native = window.Hub || null;
+// The Google Play edition (בקטנה) cannot install apps itself: it opens what is on the phone and sends to Google Play.
+const isPlay = !!(native && native.isPlay && native.isPlay());
 const waiting = {};
 let seq = 0;
 window.hubDone = (id, ok, text) => { const f = waiting[id]; delete waiting[id]; if (f) f(ok, text); };
@@ -136,6 +136,14 @@ function installed(pkg) {
   if (!native || !pkg) return null;
   const v = native.installed(pkg);
   return v === '' ? null : Number(v);
+}
+// Which edition of the app is on this phone (the APK one or the Google Play one): { pkg, version } or null.
+function present(app) {
+  for (const pkg of [app.pkg, app.playPkg]) {
+    const v = installed(pkg);
+    if (v != null) return { pkg, version: v };
+  }
+  return null;
 }
 
 // ---------- Newest versions (kept for 15 minutes) ----------
@@ -172,16 +180,9 @@ async function readLatest(app) {
 // ---------- Drawing ----------
 const $ = id => document.getElementById(id);
 
-function drawPeople() {
-  $('people').innerHTML = '';
-  PEOPLE.forEach(p => {
-    const b = document.createElement('button');
-    b.className = 'chip' + (p.id === person ? ' on' : '');
-    b.textContent = p.name;
-    b.onclick = () => { person = p.id; store.set('person', person); draw(); };
-    $('people').appendChild(b);
-  });
-  $('hello').textContent = 'שלום ' + PEOPLE.find(p => p.id === person).name + ', כל האפליקציות במקום אחד';
+function drawTitle() {
+  $('title').textContent = isPlay ? 'בקטנה' : 'הבית';
+  $('hello').textContent = 'כל האפליקציות שלנו במקום אחד';
 }
 
 function tile(app) {
@@ -197,44 +198,52 @@ function tile(app) {
 
   if (editing) {
     el.classList.toggle('off', !shown(app));
-    btns.innerHTML = '<label class="pick"><input type="checkbox"> להציג אצל ' + PEOPLE.find(p => p.id === person).name + '</label>';
+    btns.innerHTML = '<label class="pick"><input type="checkbox"> להציג כאן</label>';
     const cb = btns.querySelector('input');
     cb.checked = shown(app);
     cb.onchange = () => {
       const ids = APPS.filter(a => a.id === app.id ? cb.checked : shown(a)).map(a => a.id);
-      store.set('shown.' + person, ids);
+      store.set('shown', ids);
       el.classList.toggle('off', !cb.checked);
     };
     return el;
   }
-
-  if (!app.pkg) { state.textContent = 'בקרוב'; return el; }
-  const have = installed(app.pkg);
 
   const button = (text, cls, onclick) => {
     const b = document.createElement('button');
     b.className = 'act ' + cls; b.textContent = text; b.onclick = onclick;
     btns.appendChild(b); return b;
   };
+  const here = present(app);
 
-  if (have != null) {
-    button('פתיחה', 'main', () => { if (!native.open(app.pkg)) alert('לא הצלחתי לפתוח את ' + app.name); });
+  if (here) {
+    button('פתיחה', 'main', () => { if (!native.open(here.pkg)) alert('לא הצלחתי לפתוח את ' + app.name); });
     state.textContent = 'מותקנת';
   } else {
     state.textContent = native ? 'לא מותקנת בטלפון הזה' : '';
   }
 
+  if (isPlay) {
+    // Google Play updates the apps, so there is nothing to check here.
+    if (!here) {
+      if (app.playPkg) button('להורדה מגוגל פליי', 'main', () => { if (!native.store(app.playPkg)) alert('לא הצלחתי לפתוח את גוגל פליי'); });
+      else state.textContent = 'בקרוב בגוגל פליי';
+    }
+    return el;
+  }
+
+  // Sideload edition: install and update from the GitHub release.
   readLatest(app).then(info => {
     if (!info || !info.apk) return;
-    if (have == null) {
+    if (!here) {
       button('התקנה', 'main', () => native && native.install(info.apk, app.name));
-    } else if (info.version > have) {
+    } else if (here.pkg === app.pkg && info.version > here.version) {
       state.textContent = 'יש גרסה חדשה';
       state.classList.add('new');
       button('עדכון', 'upd', () => native.install(info.apk, app.name));
     }
   }).catch(() => {
-    if (have == null) state.textContent = 'לא מותקנת, ולא הצלחתי לבדוק גרסה';
+    if (!here) state.textContent = 'לא מותקנת, ולא הצלחתי לבדוק גרסה';
   });
   return el;
 }
@@ -250,7 +259,7 @@ function drawApps() {
 function drawLinks() {
   const box = $('links');
   box.innerHTML = '';
-  LINKS.filter(l => l.people.includes(person)).forEach(l => {
+  LINKS.forEach(l => {
     const row = document.createElement('div');
     row.className = 'link';
     row.innerHTML = '<div class="arrow"></div><div><div class="what"></div><div class="note"></div></div>';
@@ -262,6 +271,7 @@ function drawLinks() {
 }
 
 function drawSelf() {
+  if (isPlay) return;
   const have = installed(SELF.pkg);
   $('foot').textContent = have ? 'הבית, גרסה 1.0.' + have : '';
   if (!have) return;
@@ -275,7 +285,7 @@ function drawSelf() {
 }
 
 function draw() {
-  drawPeople();
+  drawTitle();
   drawApps();
   drawLinks();
   $('edit').textContent = editing ? 'סיום' : 'בחירת אפליקציות';

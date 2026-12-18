@@ -11,6 +11,7 @@
     <queries>
         <package android:name="com.yachad.app" />
         <package android:name="com.baktana.clubit" />
+        <package android:name="com.baktana.clubit.play" />
         <package android:name="com.mytasks.app" />
         <package android:name="com.baktana.shortworkout" />
         <package android:name="com.baktana.english.sideload" />

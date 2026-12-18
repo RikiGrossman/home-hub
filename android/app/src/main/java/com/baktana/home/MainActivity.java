@@ -35,6 +35,7 @@ public class MainActivity extends Activity {
     static final Set<String> APPS = new HashSet<>(Arrays.asList(
             "com.yachad.app",
             "com.baktana.clubit",
+            "com.baktana.clubit.play",
             "com.mytasks.app",
             "com.baktana.shortworkout",
             "com.baktana.english.sideload",
@@ -80,7 +81,8 @@ public class MainActivity extends Activity {
             }
         });
 
-        installer = new Installer(this);
+        // The Play edition has no installer: Play installs and updates apps.
+        if (!BuildConfig.PLAY_STORE) installer = new Installer(this);
         web.addJavascriptInterface(new Bridge(), "Hub");
         web.loadUrl(HOME);
     }
@@ -88,7 +90,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        installer.onResume();
+        if (installer != null) installer.onResume();
         // Back from an app or from the installer: show what is installed now.
         if (web != null) web.evaluateJavascript("window.hubResume && hubResume()", null);
     }
@@ -125,6 +127,30 @@ public class MainActivity extends Activity {
             }
         }
 
+        /** True in the Google Play edition (בקטנה): no installing from outside, apps come from Google Play. */
+        @JavascriptInterface
+        public boolean isPlay() {
+            return BuildConfig.PLAY_STORE;
+        }
+
+        /** Opens an app's Google Play page. Only the family's apps. */
+        @JavascriptInterface
+        public boolean store(String pkg) {
+            if (!APPS.contains(pkg)) return false;
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + pkg)));
+                return true;
+            } catch (ActivityNotFoundException e) {
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW,
+                            Uri.parse("https://play.google.com/store/apps/details?id=" + pkg)));
+                    return true;
+                } catch (ActivityNotFoundException e2) {
+                    return false;
+                }
+            }
+        }
+
         /** Reads release info in the background; answers through hubDone(id, ok, text). */
         @JavascriptInterface
         public void fetch(String url, String id) {
@@ -144,7 +170,7 @@ public class MainActivity extends Activity {
         /** Downloads an app's APK and hands it to the phone's installer. */
         @JavascriptInterface
         public void install(String url, String label) {
-            if (!allowedUrl(url)) return;
+            if (installer == null || !allowedUrl(url)) return;
             runOnUiThread(() -> installer.start(url, label));
         }
     }

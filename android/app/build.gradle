@@ -17,6 +17,27 @@ android {
         versionName "1.0.${buildNumber}"
     }
 
+    buildFeatures {
+        buildConfig true
+    }
+
+    // sideload: the APK from GitHub, "הבית", which installs and updates the other apps itself.
+    // play: the Google Play edition, called "בקטנה", its own package name so both can sit side by side.
+    // Play installs the updates, so it has no installer and no "install unknown apps" permission;
+    // it opens the other apps if they are on the phone and sends to Google Play for the rest.
+    flavorDimensions "store"
+    productFlavors {
+        sideload {
+            dimension "store"
+            buildConfigField "boolean", "PLAY_STORE", "false"
+        }
+        play {
+            dimension "store"
+            applicationIdSuffix ".play"
+            buildConfigField "boolean", "PLAY_STORE", "true"
+        }
+    }
+
     signingConfigs {
         // A fixed key, so a new version installs over the old one and keeps the settings.
         fixed {
@@ -30,7 +51,8 @@ android {
     buildTypes {
         release {
             minifyEnabled false
-            signingConfig signingConfigs.fixed
+            // The Play bundle is built unsigned and signed afterwards with the Play upload key.
+            signingConfig System.getenv("UNSIGNED") ? null : signingConfigs.fixed
         }
     }
 
