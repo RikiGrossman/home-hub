@@ -49,10 +49,60 @@
   .pick { display: flex; align-items: center; gap: 8px; font-size: 14px; }
   .pick input { width: 20px; height: 20px; accent-color: var(--brand); }
   .foot { text-align: center; color: var(--muted); font-size: 12px; margin-top: 18px; }
+  .legal h2 { font-size: 20px; color: var(--ink); margin: 22px 4px 4px; }
+  .legal h3 { font-size: 16px; margin: 14px 4px 2px; }
+  .legal p, .legal li { font-size: 14px; line-height: 1.6; margin: 4px 4px; }
+  .legal ul { margin: 4px 0; padding-inline-start: 22px; }
+  #tos { position: fixed; inset: 0; z-index: 10; background: var(--paper); overflow: auto; padding: 18px 14px 32px; }
+  #tos[hidden], #terms[hidden] { display: none; }
+  #tos .ok { display: block; width: 100%; margin-top: 16px; border: 0; border-radius: 12px; padding: 13px; font: inherit; font-weight: 700; background: var(--brand); color: #fff; }
   .empty { color: var(--muted); font-size: 14px; padding: 10px 4px; }
 </style>
 </head>
 <body>
+<section id="terms" class="legal" hidden>
+<header><h1>תנאי שימוש ומדיניות פרטיות</h1><div class="sub">עודכן: 20 בדצמבר 2026</div></header>
+<main>
+<div id="termsBody">
+<h2>תנאי שימוש</h2>
+<h3>1. הסכמה לתנאים</h3>
+<p>השימוש באפליקציית בקטנה (הבית) (להלן: &quot;האפליקציה&quot;) כפוף לתנאי שימוש אלה ולמדיניות הפרטיות שבהמשך. אם אינך מסכימ/ה להם, אין להשתמש באפליקציה.</p>
+<p>בקטנה (הבית) היא אפליקציה קטנה שמרכזת במקום אחד את האפליקציות של המפתחת (יחד, Club it, היום שלי, אימון קצר, Sprout ומינויים), פותחת אותן, ובמהדורת ההתקנה הישירה גם מורידה ומעדכנת אותן. האפליקציות האחרות כפופות לתנאי השימוש ולמדיניות הפרטיות של כל אחת מהן.</p>
+<h3>2. האפליקציה ניתנת כמות שהיא</h3>
+<p>האפליקציה ניתנת לשימוש &quot;כמות שהיא&quot; (AS IS) ו&quot;כפי שהיא זמינה&quot;, ללא כל אחריות, מפורשת או משתמעת, לרבות אחריות לדיוק, לשלמות, להתאמה למטרה מסוימת או לפעולה ללא תקלות או שגיאות.</p>
+<h3>3. אחריות המשתמש/ת לתוכן ולנתונים</h3>
+<p>המשתמש/ת אחראי/ת באופן בלעדי לכל תוכן ונתון שהוא/היא מזין/ה, שומר/ת או משתף/ת באפליקציה, ולכך שיש לו/ה הזכות להשתמש בהם.</p>
+<p>הבחירה אילו אפליקציות להציג, להתקין ולעדכן היא שלך. במהדורת ההתקנה הישירה (APK) ההתקנה והעדכון נעשים על אחריותך, ועליך לוודא שאת/ה מאשר/ת התקנה רק ממקור שאת/ה סומך/ת עליו.</p>
+<p>באחריות המשתמש/ת לשמור על סודיות פרטי הגישה שלו/ה ולגבות נתונים שחשובים לו/ה.</p>
+<h3>4. הגבלת אחריות</h3>
+<p>מפתחת האפליקציה (להלן: &quot;המפתחת&quot;) לא תישא באחריות לכל נזק, ישיר או עקיף, כספי או אחר, לרבות אובדן נתונים, אובדן רווח או הפסד הנובע מהשימוש באפליקציה או מחוסר היכולת להשתמש בה, בכפוף לדין החל.</p>
+<p>אין באמור כדי לפגוע בזכויות שאינן ניתנות להגבלה על פי דין.</p>
+<h3>5. זמינות השירות</h3>
+<p>המפתחת אינה מתחייבת לזמינות רציפה או ללא הפרעות של האפליקציה או של השירותים שמאחוריה, ולא לכך שהם יהיו נקיים מתקלות, מהפסקות או מאובדן נתונים.</p>
+<h3>6. שינוי והפסקת השירות</h3>
+<p>המפתחת רשאית בכל עת, לפי שיקול דעתה, לשנות את האפליקציה או את התנאים שלה, להוסיף או להסיר יכולות, או להפסיק את השירות כולו או חלקו, עם הודעה מראש או בלעדיה.</p>
+<h3>7. דין חל</h3>
+<p>על תנאים אלה ועל השימוש באפליקציה יחול דין מדינת ישראל בלבד. הסמכות הבלעדית לדון בכל מחלוקת תהיה לבתי המשפט המוסמכים בישראל.</p>
+<h2>מדיניות פרטיות</h2>
+<h3>מה נשמר ואיפה</h3>
+<ul><li>האפליקציה אינה דורשת חשבון או הרשמה, ואינה אוספת מידע אישי.</li><li>במכשיר בלבד נשמרת בחירת האפליקציות שרצית להציג או להסתיר, וכן אישור תנאי השימוש.</li><li>האפליקציה בודקת אילו אפליקציות מהרשימה מותקנות במכשיר, כדי להציג כפתור פתיחה או עדכון. המידע הזה לא יוצא מהמכשיר.</li><li>כדי לבדוק אם יש גרסה חדשה, האפליקציה פונה לאתר GitHub ולאחסון הציבורי של שירות Supabase ומורידה משם קובץ גרסה. במהדורת ההתקנה הישירה היא מורידה משם גם את קובץ ההתקנה של האפליקציה שבחרת. כמו בכל גלישה, שירותים אלה עשויים לרשום את כתובת ה-IP שלך ביומני הגישה שלהם, לפי מדיניות הפרטיות שלהם. האפליקציה אינה שולחת אליהם מידע אחר עליך.</li><li>כפתור הורדה במהדורת Google Play פותח את דף האפליקציה ב-Google Play.</li></ul>
+<h3>מה לא קורה</h3>
+<p>אין באפליקציה פרסומות, כלי מעקב או אנליטיקה, והיא אינה מוכרת או מעבירה מידע לאף גורם.</p>
+<h3>ילדים</h3>
+<p>האפליקציה אינה מיועדת לילדים מתחת לגיל 13.</p>
+<h3>מחיקת נתונים</h3>
+<p>האפליקציה אינה שומרת עליך נתונים בשרת, ולכן אין מה למחוק שם. הנתונים שבמכשיר נמחקים בהסרת האפליקציה או בניקוי נתוניה.</p>
+<p>אפשר גם לפנות במייל אל support.baktanaenglish@gmail.com ולבקש מחיקה של הנתונים שנשמרו עליך. הבקשה תטופל בהקדם האפשרי.</p>
+<h3>שינויים במדיניות</h3>
+<p>ייתכנו עדכונים במסמך זה. הגרסה העדכנית תופיע באפליקציה, עם תאריך העדכון.</p>
+<h3>יצירת קשר</h3>
+<p>support.baktanaenglish@gmail.com</p>
+</div>
+<button class="edit" id="termsBack">חזרה</button>
+</main>
+</section>
+
+<div id="hub">
 <header>
   <h1 id="title">בקטנה</h1>
   <div class="sub" id="hello">כל האפליקציות במקום אחד</div>
@@ -63,8 +113,17 @@
   <h2>מה מחובר למה</h2>
   <div class="links" id="links"></div>
   <button class="edit" id="edit">בחירת אפליקציות</button>
+  <button class="edit" id="termsOpen">תנאי שימוש ומדיניות פרטיות</button>
   <div class="foot" id="foot"></div>
 </main>
+</div>
+
+<div id="tos" class="legal" role="dialog" aria-modal="true" aria-label="תנאי שימוש ומדיניות פרטיות" hidden>
+  <h1>ברוכים הבאים לבקטנה</h1>
+  <div class="sub">לפני שמתחילים, יש לקרוא ולאשר את תנאי השימוש ומדיניות הפרטיות.</div>
+  <div id="tosBody"></div>
+  <button class="ok" id="tosOk">קראתי ואני מאשרת</button>
+</div>
 
 <script>
 // ---------- The family's apps ----------
@@ -299,6 +358,23 @@ function draw() {
 }
 
 $('edit').onclick = () => { editing = !editing; draw(); };
+
+// ---------- Terms of use and privacy policy: from the main screen, and once on the first launch ----------
+function drawView() {
+  const t = location.hash === '#terms';
+  $('terms').hidden = !t;
+  $('hub').hidden = t;
+  window.scrollTo(0, 0);
+}
+$('termsOpen').onclick = () => { location.hash = '#terms'; };
+$('termsBack').onclick = () => { if (location.hash === '#terms') history.back(); };
+window.addEventListener('hashchange', drawView);
+drawView();
+if (!store.get('terms', false)) {
+  $('tosBody').innerHTML = $('termsBody').innerHTML;
+  $('tos').hidden = false;
+  $('tosOk').onclick = () => { store.set('terms', true); $('tos').hidden = true; };
+}
 window.hubResume = () => { if (!editing) drawApps(); };
 draw();
 drawSelf();
