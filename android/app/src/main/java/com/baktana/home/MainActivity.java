@@ -34,6 +34,7 @@ public class MainActivity extends Activity {
     /** Apps the hub may look at and open (also listed under <queries> in the manifest). */
     static final Set<String> APPS = new HashSet<>(Arrays.asList(
             "com.yachad.app",
+            "com.clubit.app",
             "com.baktana.clubit",
             "com.baktana.clubit.play",
             "com.mytasks.app",
