@@ -156,7 +156,9 @@ const latest = store.get('latest', {});
 async function readLatest(app) {
   const r = app.release;
   if (!r) return null;
-  const cached = latest[app.id];
+  // Keyed by where the release lives, so a cached answer from an old address is never reused after it changes.
+  const key = app.id + '|' + (r.repo ? r.repo + '/' + r.tag : r.url);
+  const cached = latest[key];
   if (cached && Date.now() - cached.at < 15 * 60 * 1000) return cached;
   let info = null;
   if (r.kind === 'json') {
@@ -177,7 +179,7 @@ async function readLatest(app) {
     info = { version, apk: apk ? apk.browser_download_url : null };
   }
   info.at = Date.now();
-  latest[app.id] = info;
+  latest[key] = info;
   store.set('latest', latest);
   return info;
 }
