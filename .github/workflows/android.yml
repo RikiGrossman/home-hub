@@ -53,3 +53,25 @@ jobs:
             --target "${{ github.sha }}" \
             --title "הבית (גרסה 1.0.${{ github.run_number }})" \
             --notes "build:${{ github.run_number }} · להתקנה: פותחים את הדף הזה בטלפון, מורידים את Home.apk ופותחים אותו. בפעם הראשונה אנדרואיד יבקש לאשר התקנה ממקור לא ידוע."
+
+      # The repository is private, so the phone cannot read the release above. The hub's own update check reads
+      # these two files from the public Supabase bucket instead (APK first, then the version file).
+      - name: Publish update for the app
+        if: github.ref == 'refs/heads/main'
+        env:
+          SUPABASE_URL: https://kfwjenyihmnjjbdnqcvs.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            echo "::warning::Missing secret SUPABASE_SERVICE_ROLE_KEY - the app will not learn about the new version"
+            exit 0
+          fi
+          echo '{"version":${{ github.run_number }}}' > home-version.json
+          upload() {
+            curl -sSf -X POST "$SUPABASE_URL/storage/v1/object/app-releases/$2" \
+              -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
+              -H "x-upsert: true" -H "cache-control: max-age=60" -H "Content-Type: $3" \
+              --data-binary "@$1" -o /dev/null
+          }
+          upload Home.apk home.apk application/vnd.android.package-archive
+          upload home-version.json home-version.json application/json
