@@ -10,6 +10,7 @@
     <!-- The family's apps. Android only lets the hub see (and open) apps listed here. -->
     <queries>
         <package android:name="com.yachad.app" />
+        <package android:name="com.clubit.app" />
         <package android:name="com.baktana.clubit" />
         <package android:name="com.baktana.clubit.play" />
         <package android:name="com.mytasks.app" />
