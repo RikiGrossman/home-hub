@@ -38,7 +38,8 @@ public class MainActivity extends Activity {
             "com.baktana.clubit.play",
             "com.mytasks.app",
             "com.baktana.shortworkout",
-            "com.baktana.english.sideload",
+            "com.spourt.english",
+            "com.baktana.minuyim",
             "com.baktana.english",
             "com.baktana.home"));
 

@@ -14,7 +14,8 @@
         <package android:name="com.baktana.clubit.play" />
         <package android:name="com.mytasks.app" />
         <package android:name="com.baktana.shortworkout" />
-        <package android:name="com.baktana.english.sideload" />
+        <package android:name="com.spourt.english" />
+        <package android:name="com.baktana.minuyim" />
         <package android:name="com.baktana.english" />
     </queries>
 
