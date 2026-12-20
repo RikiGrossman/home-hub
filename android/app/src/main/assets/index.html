@@ -100,7 +100,7 @@ const APPS = [
 // The hub itself, so it can offer its own updates.
 const SELF = { id: 'home', name: 'הבית', pkg: 'com.baktana.home',
   // (the sideload edition only: the Play edition is updated by Google Play)
-  release: { kind: 'json', url: SUPA + 'home-version.json', field: 'version', apk: SUPA + 'home.apk' } };
+  release: { kind: 'github', repo: 'home-hub', tag: 'latest', apk: 'Home.apk' } };
 
 // Links that already work between the apps, and ones planned.
 const LINKS = [
