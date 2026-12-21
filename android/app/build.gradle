@@ -40,11 +40,15 @@ android {
 
     signingConfigs {
         // A fixed key, so a new version installs over the old one and keeps the settings.
+        // The key is kept in the repo only encrypted (signing/home.keystore.enc). The cloud build opens it with
+        // the secret SIGNING_PASSPHRASE (.github/scripts/signing-key.sh) and passes its path here.
         fixed {
-            storeFile rootProject.file("signing/home.keystore")
-            storePassword "home-public"
-            keyAlias "home"
-            keyPassword "home-public"
+            if (System.getenv("SIGNING_KEYSTORE")) {
+                storeFile file(System.getenv("SIGNING_KEYSTORE"))
+                storePassword System.getenv("SIGNING_PASSPHRASE")
+                keyAlias "home"
+                keyPassword System.getenv("SIGNING_PASSPHRASE")
+            }
         }
     }
 
@@ -52,7 +56,7 @@ android {
         release {
             minifyEnabled false
             // The Play bundle is built unsigned and signed afterwards with the Play upload key.
-            signingConfig System.getenv("UNSIGNED") ? null : signingConfigs.fixed
+            signingConfig (System.getenv("UNSIGNED") || !System.getenv("SIGNING_KEYSTORE")) ? null : signingConfigs.fixed
         }
     }
 
