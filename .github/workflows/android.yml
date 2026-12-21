@@ -30,13 +30,19 @@ jobs:
         with:
           gradle-version: "8.11.1"
 
+      - name: Signing key
+        env:
+          SIGNING_PASSPHRASE: ${{ secrets.SIGNING_PASSPHRASE }}
+        run: .github/scripts/signing-key.sh android/signing/home.keystore.enc home
+
       - name: Build APK
         env:
           BUILD_NUMBER: ${{ github.run_number }}
+          SIGNING_PASSPHRASE: ${{ secrets.SIGNING_PASSPHRASE }}
         run: gradle -p android assembleSideloadRelease --no-daemon
 
       - name: Collect APK
-        run: cp android/app/build/outputs/apk/sideload/release/app-sideload-release.apk Home.apk
+        run: cp "$(ls android/app/build/outputs/apk/sideload/release/*.apk | head -n 1)" Home.apk
 
       - uses: actions/upload-artifact@v4
         with:
