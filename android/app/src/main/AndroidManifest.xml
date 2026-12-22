@@ -18,6 +18,7 @@
         <package android:name="com.spourt.english" />
         <package android:name="com.baktana.minuyim" />
         <package android:name="com.baktana.english" />
+        <package android:name="com.baktana.english.sideload" />
     </queries>
 
     <application

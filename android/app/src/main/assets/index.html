@@ -147,8 +147,8 @@ const APPS = [
     pkg: 'com.baktana.shortworkout',
     release: { kind: 'github', repo: 'Sport-', tag: 'latest', apk: 'short-workout.apk' } },
   { id: 'sprout', name: 'Baktana English', desc: 'לימוד אנגלית', icon: '🌱', color: '#EAF5DD',
-    pkg: 'com.spourt.english', playPkg: 'com.baktana.english',
-    release: { kind: 'github', repo: 'Spourt-English', tag: 'android-latest', apk: 'SpourtEnglish.apk', versionJson: true } },
+    pkg: 'com.baktana.english.sideload', playPkg: 'com.baktana.english',
+    release: { kind: 'github', repo: 'baktana-english', tag: 'android-latest', apk: 'BaktanaEnglish.apk', versionJson: true } },
   // The private repositories cannot be read from the phone (GitHub answers 404 without a login), so their builds
   // publish version.json + the APK to the public app-releases bucket instead (see the workflows).
   { id: 'minuyim', name: 'מינויים', desc: 'מעקב אחרי מינויים ותשלומים', icon: '🔔', color: '#EDE4FB',
