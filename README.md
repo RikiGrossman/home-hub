@@ -1,7 +1,7 @@
 # בקטנה (הבית)
 
 אפליקציית אנדרואיד קטנה שמרכזת במקום אחד את האפליקציות שלנו:
-יחד, Club it, היום שלי, אימון קצר, Sprout.
+יחד, Club it, היום שלי, אימון קצר, Baktana English.
 
 היא גנרית: בלי שמות של אנשים, וכל מי שמתקין אותה רואה את כל האפליקציות ומסתיר את אלה שהוא לא צריך (נשמר בטלפון).
 
@@ -28,7 +28,7 @@
 | Club it | com.clubit.app | RikiGrossman/Club-it, release android-latest |
 | היום שלי | com.mytasks.app | my-task, release latest |
 | אימון קצר | com.baktana.shortworkout | Sport-, release latest |
-| Sprout | com.baktana.english.sideload | baktana-english, release android-latest |
+| Baktana English | com.baktana.english.sideload | baktana-english, release android-latest |
 
 רשימת האפליקציות נמצאת ב-`android/app/src/main/assets/index.html` (APPS),
 ואפליקציה חדשה צריכה להופיע גם ב-`<queries>` ב-AndroidManifest.xml וב-APPS ב-MainActivity.java.

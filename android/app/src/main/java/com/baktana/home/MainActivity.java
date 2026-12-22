@@ -42,6 +42,7 @@ public class MainActivity extends Activity {
             "com.spourt.english",
             "com.baktana.minuyim",
             "com.baktana.english",
+            "com.baktana.english.sideload",
             "com.baktana.home"));
 
     /** Where release info and APKs may come from. */
