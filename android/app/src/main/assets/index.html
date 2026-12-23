@@ -57,17 +57,38 @@
   #tos[hidden], #terms[hidden] { display: none; }
   #tos .ok { display: block; width: 100%; margin-top: 16px; border: 0; border-radius: 12px; padding: 13px; font: inherit; font-weight: 700; background: var(--brand); color: #fff; }
   .empty { color: var(--muted); font-size: 14px; padding: 10px 4px; }
+  .tabs { display: flex; gap: 8px; margin-top: 14px; }
+  #today[hidden], #appsView[hidden] { display: none; }
+  .items { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 4px 14px; }
+  .item { display: flex; gap: 10px; align-items: center; width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line);
+          background: none; font: inherit; color: inherit; text-align: start; }
+  .item:last-child { border-bottom: 0; }
+  .item .icon { width: 34px; height: 34px; border-radius: 10px; font-size: 17px; }
+  .item .body { flex: 1; min-width: 0; }
+  .item .what { display: block; font-size: 15px; overflow-wrap: anywhere; }
+  .item .note { display: block; font-size: 12px; color: var(--muted); }
+  .item .amount { font-weight: 700; font-size: 14px; white-space: nowrap; }
+  h2.late { color: var(--warn); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin-top: 10px; }
+  .card .name { margin-bottom: 4px; }
+  .card p { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+  .card input { display: block; width: 100%; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+                font: inherit; background: var(--paper); color: var(--ink); direction: ltr; text-align: right; }
+  .card button.act { width: 100%; }
+  .card .err { color: var(--warn); margin: 8px 0 0; }
+  .account { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin: 8px 4px 0; }
+  .account button { border: 0; background: none; color: var(--brand); font: inherit; text-decoration: underline; }
 </style>
 </head>
 <body>
 <section id="terms" class="legal" hidden>
-<header><h1>תנאי שימוש ומדיניות פרטיות</h1><div class="sub">עודכן: 20 בדצמבר 2026</div></header>
+<header><h1>תנאי שימוש ומדיניות פרטיות</h1><div class="sub">עודכן: 23 בדצמבר 2026</div></header>
 <main>
 <div id="termsBody">
 <h2>תנאי שימוש</h2>
 <h3>1. הסכמה לתנאים</h3>
 <p>השימוש באפליקציית בקטנה (הבית) (להלן: &quot;האפליקציה&quot;) כפוף לתנאי שימוש אלה ולמדיניות הפרטיות שבהמשך. אם אינך מסכימ/ה להם, אין להשתמש באפליקציה.</p>
-<p>בקטנה (הבית) היא אפליקציה קטנה שמרכזת במקום אחד את האפליקציות של המפתחת (יחד, Club it, היום שלי, אימון קצר, Baktana English ומינויים), פותחת אותן, ובמהדורת ההתקנה הישירה גם מורידה ומעדכנת אותן. האפליקציות האחרות כפופות לתנאי השימוש ולמדיניות הפרטיות של כל אחת מהן.</p>
+<p>בקטנה (הבית) היא אפליקציה קטנה שמרכזת במקום אחד את האפליקציות של המפתחת (שנינו, Club it, היום שלי, אימון קצר, Baktana English ובקבוע), פותחת אותן, ובמהדורת ההתקנה הישירה גם מורידה ומעדכנת אותן. האפליקציות האחרות כפופות לתנאי השימוש ולמדיניות הפרטיות של כל אחת מהן.</p>
 <h3>2. האפליקציה ניתנת כמות שהיא</h3>
 <p>האפליקציה ניתנת לשימוש &quot;כמות שהיא&quot; (AS IS) ו&quot;כפי שהיא זמינה&quot;, ללא כל אחריות, מפורשת או משתמעת, לרבות אחריות לדיוק, לשלמות, להתאמה למטרה מסוימת או לפעולה ללא תקלות או שגיאות.</p>
 <h3>3. אחריות המשתמש/ת לתוכן ולנתונים</h3>
@@ -85,13 +106,13 @@
 <p>על תנאים אלה ועל השימוש באפליקציה יחול דין מדינת ישראל בלבד. הסמכות הבלעדית לדון בכל מחלוקת תהיה לבתי המשפט המוסמכים בישראל.</p>
 <h2>מדיניות פרטיות</h2>
 <h3>מה נשמר ואיפה</h3>
-<ul><li>האפליקציה אינה דורשת חשבון או הרשמה, ואינה אוספת מידע אישי.</li><li>במכשיר בלבד נשמרת בחירת האפליקציות שרצית להציג או להסתיר, וכן אישור תנאי השימוש.</li><li>האפליקציה בודקת אילו אפליקציות מהרשימה מותקנות במכשיר, כדי להציג כפתור פתיחה או עדכון. המידע הזה לא יוצא מהמכשיר.</li><li>כדי לבדוק אם יש גרסה חדשה, האפליקציה פונה לאתר GitHub ולאחסון הציבורי של שירות Supabase ומורידה משם קובץ גרסה. במהדורת ההתקנה הישירה היא מורידה משם גם את קובץ ההתקנה של האפליקציה שבחרת. כמו בכל גלישה, שירותים אלה עשויים לרשום את כתובת ה-IP שלך ביומני הגישה שלהם, לפי מדיניות הפרטיות שלהם. האפליקציה אינה שולחת אליהם מידע אחר עליך.</li><li>כפתור הורדה במהדורת Google Play פותח את דף האפליקציה ב-Google Play.</li></ul>
+<ul><li>אפשר להשתמש באפליקציה בלי חשבון. מסך &quot;היום&quot; הוא רשות: כדי לראות בו משימות, מטלות וחיובים מתחברים עם החשבון הקיים של &quot;שנינו&quot; / &quot;בקבוע&quot; (שירות Supabase) ושל &quot;היום שלי&quot; (שירות Google Firebase). האימייל והסיסמה נשלחים רק לשירות ההתחברות, והסיסמה אינה נשמרת.</li><li>אחרי התחברות האפליקציה קוראת מהשירותים האלה את המטלות, החשבונות, החיובים והמשימות שלך, ואת שמות בני הבית. היא רק קוראת, ולא משנה אותם. במכשיר נשמרים האימייל, אסימון ההתחברות והנתונים האחרונים שנקראו, ו&quot;התנתקות&quot; מוחקת אותם.</li><li>במכשיר בלבד נשמרת בחירת האפליקציות שרצית להציג או להסתיר, וכן אישור תנאי השימוש.</li><li>האפליקציה בודקת אילו אפליקציות מהרשימה מותקנות במכשיר, כדי להציג כפתור פתיחה או עדכון. המידע הזה לא יוצא מהמכשיר.</li><li>כדי לבדוק אם יש גרסה חדשה, האפליקציה פונה לאתר GitHub ולאחסון הציבורי של שירות Supabase ומורידה משם קובץ גרסה. במהדורת ההתקנה הישירה היא מורידה משם גם את קובץ ההתקנה של האפליקציה שבחרת. כמו בכל גלישה, שירותים אלה עשויים לרשום את כתובת ה-IP שלך ביומני הגישה שלהם, לפי מדיניות הפרטיות שלהם. בבדיקת הגרסאות האפליקציה אינה שולחת אליהם מידע אחר עליך.</li><li>כפתור הורדה במהדורת Google Play פותח את דף האפליקציה ב-Google Play.</li></ul>
 <h3>מה לא קורה</h3>
 <p>אין באפליקציה פרסומות, כלי מעקב או אנליטיקה, והיא אינה מוכרת או מעבירה מידע לאף גורם.</p>
 <h3>ילדים</h3>
 <p>האפליקציה אינה מיועדת לילדים מתחת לגיל 13.</p>
 <h3>מחיקת נתונים</h3>
-<p>האפליקציה אינה שומרת עליך נתונים בשרת, ולכן אין מה למחוק שם. הנתונים שבמכשיר נמחקים בהסרת האפליקציה או בניקוי נתוניה.</p>
+<p>האפליקציה אינה יוצרת נתונים משלה בשרת. את הנתונים שמוצגים במסך &quot;היום&quot; מוחקים באפליקציות שבהן הם נוצרו. הנתונים שבמכשיר נמחקים בהתנתקות, בהסרת האפליקציה או בניקוי נתוניה.</p>
 <p>אפשר גם לפנות במייל אל support.baktanaenglish@gmail.com ולבקש מחיקה של הנתונים שנשמרו עליך. הבקשה תטופל בהקדם האפשרי.</p>
 <h3>שינויים במדיניות</h3>
 <p>ייתכנו עדכונים במסמך זה. הגרסה העדכנית תופיע באפליקציה, עם תאריך העדכון.</p>
@@ -106,8 +127,17 @@
 <header>
   <h1 id="title">בקטנה</h1>
   <div class="sub" id="hello">כל האפליקציות במקום אחד</div>
+  <nav class="tabs">
+    <button class="chip" id="tabToday">היום</button>
+    <button class="chip" id="tabApps">אפליקציות</button>
+  </nav>
 </header>
-<main>
+<main id="today" hidden>
+  <div id="todayList"></div>
+  <div id="accounts"></div>
+  <button class="edit" id="refresh">רענון</button>
+</main>
+<main id="appsView">
   <h2>האפליקציות</h2>
   <div class="grid" id="apps"></div>
   <h2>מה מחובר למה</h2>
@@ -125,6 +155,7 @@
   <button class="ok" id="tosOk">קראתי ואני מאשרת</button>
 </div>
 
+<script src="today.js"></script>
 <script>
 // ---------- The family's apps ----------
 // Each app: where its newest version is published, and who uses it by default.
@@ -134,11 +165,11 @@ const GH = 'https://api.github.com/repos/RikiGrossman/';
 // pkg: the app as installed from the APK on GitHub. playPkg: its Google Play edition, once it is published there
 // (add it here and the Play edition of this hub offers a download button; until then it says "בקרוב").
 const APPS = [
-  { id: 'yachad', name: 'יחד', desc: 'קניות, מטלות ויומן משותף', icon: '🏠', color: '#FCE4DC',
+  { id: 'yachad', name: 'שנינו', desc: 'קניות, מטלות ויומן משותף', icon: '🏠', color: '#FCE4DC',
     pkg: 'com.yachad.app',
     release: { kind: 'json', url: SUPA + 'version.json', field: 'version', apk: SUPA + 'yachad.apk' } },
   { id: 'clubit', name: 'Club it', desc: 'הטבות וקופונים', icon: '🎟️', color: '#FFF0D6',
-    pkg: 'com.clubit.app', playPkg: 'com.baktana.clubit.play',
+    pkg: 'com.clubit.app', // no playPkg: the new app is not on Google Play (com.baktana.clubit.play was the old, removed one)
     release: { kind: 'github', repo: 'Club-it', tag: 'android-latest', apk: 'ClubIt.apk', versionJson: true } },
   { id: 'goals', name: 'היום שלי', desc: 'יעדים ומשימות', icon: '✅', color: '#E3EFEA',
     pkg: 'com.mytasks.app',
@@ -151,7 +182,7 @@ const APPS = [
     release: { kind: 'github', repo: 'baktana-english', tag: 'android-latest', apk: 'BaktanaEnglish.apk', versionJson: true } },
   // The private repositories cannot be read from the phone (GitHub answers 404 without a login), so their builds
   // publish version.json + the APK to the public app-releases bucket instead (see the workflows).
-  { id: 'minuyim', name: 'מינויים', desc: 'מעקב אחרי מינויים ותשלומים', icon: '🔔', color: '#EDE4FB',
+  { id: 'minuyim', name: 'בקבוע', desc: 'מעקב אחרי מינויים ותשלומים', icon: '🔔', color: '#EDE4FB',
     pkg: 'com.baktana.minuyim',
     release: { kind: 'json', url: SUPA + 'minuyim-version.json', field: 'version', apk: SUPA + 'minuyim.apk' } },
 ];
@@ -164,7 +195,7 @@ const SELF = { id: 'home', name: 'הבית', pkg: 'com.baktana.home',
 // Links that already work between the apps, and ones planned.
 const LINKS = [
   { from: 'אימון קצר', to: 'היום שלי', what: 'אימון שסיימת נכנס כמשימה ביעדים', live: true },
-  { from: 'Club it', to: 'יחד', what: 'הטבה שבחרת נכנסת לרשימת הקניות המשותפת', live: false },
+  { from: 'Club it', to: 'שנינו', what: 'הטבה שבחרת נכנסת לרשימת הקניות המשותפת', live: false },
   { from: 'Baktana English', to: 'היום שלי', what: 'שיעור אנגלית של היום מסומן ביעדים', live: false },
 ];
 
@@ -375,9 +406,138 @@ if (!store.get('terms', false)) {
   $('tos').hidden = false;
   $('tosOk').onclick = () => { store.set('terms', true); $('tos').hidden = true; };
 }
-window.hubResume = () => { if (!editing) drawApps(); };
+// ---------- Today: tasks, chores and coming charges (today.js) ----------
+const client = Today.createClient(localStorage, (url, options) => fetch(url, options));
+const ACCOUNTS = [
+  { id: 'supa', name: 'שנינו ובקבוע', text: 'אותו אימייל וסיסמה כמו בשתי האפליקציות. מטלות וחשבונות משנינו, חיובים מבקבוע.' },
+  { id: 'fb', name: 'היום שלי', text: 'האימייל והסיסמה של החשבון ב"היום שלי" (כפתור "חשבון" שם). המשימות מגיעות ממה שנשמר בענן.' },
+];
+const failed = {};   // account id -> the last reading did not work
+const loading = {};
+let tab = store.get('tab', ACCOUNTS.some(a => client.session(a.id)) ? 'today' : 'apps');
+
+const el = (tag, cls, text) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+};
+
+function itemRow(i) {
+  const app = APPS.find(a => a.id === i.app);
+  const row = el('button', 'item');
+  const icon = el('div', 'icon', i.kind === 'charge' ? '💳' : app.icon);
+  icon.style.background = app.color;
+  const body = el('span', 'body');
+  body.appendChild(el('span', 'what', i.title));
+  const when = i.date ? i.date.toLocaleDateString('he-IL', { weekday: 'short', day: 'numeric', month: 'numeric' }) : '';
+  body.appendChild(el('span', 'note', [when, i.time, i.who, i.note, app.name].filter(Boolean).join(' · ')));
+  row.append(icon, body);
+  if (i.amount) row.appendChild(el('span', 'amount', i.amount));
+  row.onclick = () => {
+    const here = present(app);
+    if (!here || !native.open(here.pkg)) alert(app.name + ' לא מותקנת בטלפון הזה');
+  };
+  return row;
+}
+
+function drawList() {
+  const box = $('todayList');
+  box.innerHTML = '';
+  const connected = ACCOUNTS.filter(a => client.session(a.id));
+  if (!connected.length) {
+    box.appendChild(el('div', 'empty', 'כדי לראות כאן את המשימות, המטלות והחיובים הקרובים, צריך להתחבר פעם אחת.'));
+    return;
+  }
+  const data = {};
+  connected.forEach(a => { const c = client.cached(a.id); if (c) data[a.id] = c.data; });
+  const groups = Today.groupItems(Today.itemsFrom(data.supa, data.fb, new Date()), Today.startOfDay(new Date()));
+  groups.forEach(g => {
+    box.appendChild(el('h2', g.name === 'באיחור' ? 'late' : '', g.name + ' · ' + g.items.length));
+    const list = el('div', 'items');
+    g.items.forEach(i => list.appendChild(itemRow(i)));
+    box.appendChild(list);
+  });
+  const pending = connected.some(a => !data[a.id] && !failed[a.id]);
+  const missing = connected.some(a => !data[a.id]);
+  if (!groups.length) box.appendChild(el('div', 'empty', pending ? 'טוען...' : missing ? 'לא הצלחתי לטעון את הנתונים.' : 'אין שום דבר פתוח לימים הקרובים 🎉'));
+}
+
+function accountBox(a) {
+  const s = client.session(a.id);
+  if (s) {
+    const row = el('div', 'account');
+    const c = client.cached(a.id);
+    let state = 'מחובר: ' + s.email;
+    if (failed[a.id]) state = 'לא הצלחתי לעדכן' + (c ? ', מוצג מה שנטען ב-' + new Date(c.at).toLocaleString('he-IL', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) : '');
+    else if (c && c.data.empty) state += ' · עוד לא נשמרו משימות בחשבון הזה';
+    const out = el('button', '', 'התנתקות');
+    out.onclick = () => { client.signOut(a.id); delete failed[a.id]; drawAccounts(); drawList(); };
+    row.append(el('span', '', a.name + ' · ' + state), out);
+    return row;
+  }
+  const form = el('form', 'card');
+  form.innerHTML = '<div class="name"></div><p></p>' +
+    '<input type="email" autocomplete="username" placeholder="אימייל" required>' +
+    '<input type="password" autocomplete="current-password" placeholder="סיסמה" required>' +
+    '<button class="act main">התחברות</button><p class="err" role="alert" hidden></p>';
+  form.querySelector('.name').textContent = 'התחברות ל' + a.name;
+  form.querySelector('p').textContent = a.text;
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const [email, password] = [...form.querySelectorAll('input')].map(i => i.value);
+    const button = form.querySelector('button'), err = form.querySelector('.err');
+    button.disabled = true; err.hidden = true;
+    try {
+      await client.signIn(a.id, email.trim(), password);
+      drawAccounts(); drawList(); loadAccount(a.id);
+    } catch (x) {
+      button.disabled = false; err.hidden = false;
+      err.textContent = x.status >= 400 && x.status < 500 && x.status !== 429 ? 'האימייל או הסיסמה לא נכונים.' : 'לא הצלחתי להתחבר. בדקו את החיבור לאינטרנט ונסו שוב.';
+    }
+  };
+  return form;
+}
+
+function drawAccounts() {
+  const box = $('accounts');
+  box.innerHTML = '';
+  ACCOUNTS.forEach(a => box.appendChild(accountBox(a)));
+  $('refresh').hidden = !ACCOUNTS.some(a => client.session(a.id));
+}
+
+function loadAccount(id) {
+  if (!client.session(id) || loading[id]) return;
+  loading[id] = client.load(id)
+    .then(() => { delete failed[id]; })
+    .catch(e => { if (!(e instanceof Today.SignedOut)) failed[id] = true; })
+    .then(() => {
+      delete loading[id];
+      drawList();
+      // Not while someone is typing in a sign-in form.
+      if (!$('accounts').contains(document.activeElement)) drawAccounts();
+    });
+}
+const loadAll = () => ACCOUNTS.forEach(a => loadAccount(a.id));
+
+function showTab() {
+  $('today').hidden = tab !== 'today';
+  $('appsView').hidden = tab === 'today';
+  $('tabToday').classList.toggle('on', tab === 'today');
+  $('tabApps').classList.toggle('on', tab !== 'today');
+  if (tab === 'today') { drawAccounts(); drawList(); loadAll(); }
+}
+$('tabToday').onclick = () => { tab = 'today'; store.set('tab', tab); showTab(); };
+$('tabApps').onclick = () => { tab = 'apps'; store.set('tab', tab); showTab(); };
+$('refresh').onclick = loadAll;
+
+window.hubResume = () => {
+  if (!editing) drawApps();
+  if (tab === 'today') { drawList(); loadAll(); }
+};
 draw();
 drawSelf();
+showTab();
 </script>
 </body>
 </html>

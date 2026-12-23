@@ -35,8 +35,6 @@ public class MainActivity extends Activity {
     static final Set<String> APPS = new HashSet<>(Arrays.asList(
             "com.yachad.app",
             "com.clubit.app",
-            "com.baktana.clubit",
-            "com.baktana.clubit.play",
             "com.mytasks.app",
             "com.baktana.shortworkout",
             "com.spourt.english",

@@ -11,8 +11,6 @@
     <queries>
         <package android:name="com.yachad.app" />
         <package android:name="com.clubit.app" />
-        <package android:name="com.baktana.clubit" />
-        <package android:name="com.baktana.clubit.play" />
         <package android:name="com.mytasks.app" />
         <package android:name="com.baktana.shortworkout" />
         <package android:name="com.spourt.english" />
@@ -22,7 +20,7 @@
     </queries>
 
     <application
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
