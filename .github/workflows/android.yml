@@ -54,8 +54,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          echo '{"versionCode":${{ github.run_number }},"versionName":"1.0.${{ github.run_number }}"}' > version.json
           gh release delete latest --yes --cleanup-tag || true
-          gh release create latest Home.apk \
+          gh release create latest Home.apk version.json \
             --target "${{ github.sha }}" \
             --title "הבית (גרסה 1.0.${{ github.run_number }})" \
             --notes "build:${{ github.run_number }} · להתקנה: פותחים את הדף הזה בטלפון, מורידים את Home.apk ופותחים אותו. בפעם הראשונה אנדרואיד יבקש לאשר התקנה ממקור לא ידוע."

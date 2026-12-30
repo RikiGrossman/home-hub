@@ -38,6 +38,11 @@
   button.act.upd { background: var(--warn-soft); color: var(--warn); }
   button.act:disabled { opacity: .5; }
   .app.off { opacity: .55; }
+  .update { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 12px 14px; border-radius: 18px;
+            background: var(--warn-soft); color: var(--warn); font-weight: 700; }
+  .update[hidden] { display: none; }
+  .update span { flex: 1; }
+  .update button.act { flex: none; padding: 9px 14px; }
   .links { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 4px 14px; }
   .link { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); }
   .link:last-child { border-bottom: 0; }
@@ -108,6 +113,10 @@
   <div class="sub" id="hello">כל האפליקציות במקום אחד</div>
 </header>
 <main>
+  <div class="update" id="selfUpdate" hidden>
+    <span>יש גרסה חדשה של הבית</span>
+    <button class="act main" id="selfUpdateBtn">התקנת העדכון</button>
+  </div>
   <h2>האפליקציות</h2>
   <div class="grid" id="apps"></div>
   <h2>מה מחובר למה</h2>
@@ -130,6 +139,9 @@
 // Each app: where its newest version is published, and who uses it by default.
 const SUPA = 'https://kfwjenyihmnjjbdnqcvs.supabase.co/storage/v1/object/public/app-releases/';
 const GH = 'https://api.github.com/repos/RikiGrossman/';
+const DL = 'https://github.com/RikiGrossman/';
+// The APK's fixed download address. It needs no version check, so installing works even when the check fails.
+const apkUrl = r => r.kind === 'json' ? r.apk : DL + r.repo + '/releases/download/' + r.tag + '/' + r.apk;
 
 // pkg: the app as installed from the APK on GitHub. playPkg: its Google Play edition, once it is published there
 // (add it here and the Play edition of this hub offers a download button; until then it says "בקרוב").
@@ -159,7 +171,7 @@ const APPS = [
 // The hub itself, so it can offer its own updates.
 const SELF = { id: 'home', name: 'הבית', pkg: 'com.baktana.home',
   // (the sideload edition only: the Play edition is updated by Google Play)
-  release: { kind: 'github', repo: 'home-hub', tag: 'latest', apk: 'Home.apk' } };
+  release: { kind: 'github', repo: 'home-hub', tag: 'latest', apk: 'Home.apk', versionJson: true } };
 
 // Links that already work between the apps, and ones planned.
 const LINKS = [
@@ -219,28 +231,34 @@ async function readLatest(app) {
   const key = app.id + '|' + (r.repo ? r.repo + '/' + r.tag : r.url);
   const cached = latest[key];
   if (cached && Date.now() - cached.at < 15 * 60 * 1000) return cached;
-  let info = null;
-  if (r.kind === 'json') {
-    const j = JSON.parse(await fetchText(r.url + '?t=' + Date.now()));
-    info = { version: Number(j[r.field]) || 0, apk: r.apk };
-  } else {
-    const rel = JSON.parse(await fetchText(GH + r.repo + '/releases/tags/' + r.tag));
-    const assets = rel.assets || [];
-    const apk = assets.find(a => a.name === r.apk);
-    let version = 0;
-    const m = /build:(\d+)/.exec(rel.body || '') || /1\.0\.(\d+)/.exec(rel.name || '');
-    if (m) version = Number(m[1]);
-    const vj = assets.find(a => a.name === 'version.json');
-    if (!version && r.versionJson && vj) {
-      const j = JSON.parse(await fetchText(vj.browser_download_url));
-      version = Number(j.versionCode) || 0;
-    }
-    info = { version, apk: apk ? apk.browser_download_url : null };
+  let version;
+  try {
+    version = await readVersion(r);
+  } catch (e) {
+    if (cached) return cached; // no answer now: what we learned last time still holds
+    throw e;
   }
-  info.at = Date.now();
+  const info = { version, at: Date.now() };
   latest[key] = info;
   store.set('latest', latest);
   return info;
+}
+
+async function readVersion(r) {
+  if (r.kind === 'json') {
+    const j = JSON.parse(await fetchText(r.url + '?t=' + Date.now()));
+    return Number(j[r.field]) || 0;
+  }
+  // version.json is a plain download. GitHub's API allows only 60 requests an hour per address, so it comes second.
+  if (r.versionJson) {
+    try {
+      const j = JSON.parse(await fetchText(DL + r.repo + '/releases/download/' + r.tag + '/version.json'));
+      if (Number(j.versionCode)) return Number(j.versionCode);
+    } catch (e) { /* a release without version.json: ask the API */ }
+  }
+  const rel = JSON.parse(await fetchText(GH + r.repo + '/releases/tags/' + r.tag));
+  const m = /build:(\d+)/.exec(rel.body || '') || /1\.0\.(\d+)/.exec(rel.name || '');
+  return m ? Number(m[1]) : 0;
 }
 
 // ---------- Drawing ----------
@@ -298,19 +316,18 @@ function tile(app) {
     return el;
   }
 
-  // Sideload edition: install and update from the GitHub release.
-  readLatest(app).then(info => {
-    if (!info || !info.apk) return;
-    if (!here) {
-      button('התקנה', 'main', () => native && native.install(info.apk, app.name));
-    } else if (here.pkg === app.pkg && info.version > here.version) {
+  // Sideload edition: install and update from the published APK.
+  const apk = apkUrl(app.release);
+  if (!here) {
+    button('התקנה', 'main', () => native && native.install(apk, app.name));
+  } else if (here.pkg === app.pkg) {
+    readLatest(app).then(info => {
+      if (info.version <= here.version) return;
       state.textContent = 'יש גרסה חדשה';
       state.classList.add('new');
-      button('עדכון', 'upd', () => native.install(info.apk, app.name));
-    }
-  }).catch(() => {
-    if (!here) state.textContent = 'לא מותקנת, ולא הצלחתי לבדוק גרסה';
-  });
+      button('עדכון', 'upd', () => native.install(apk, app.name));
+    }).catch(() => { state.textContent = 'מותקנת, לא הצלחתי לבדוק אם יש עדכון'; });
+  }
   return el;
 }
 
@@ -342,11 +359,9 @@ function drawSelf() {
   $('foot').textContent = have ? 'הבית, גרסה 1.0.' + have : '';
   if (!have) return;
   readLatest(SELF).then(info => {
-    if (!info || !info.apk || info.version <= have) return;
-    const b = document.createElement('button');
-    b.className = 'edit'; b.textContent = 'יש גרסה חדשה של הבית, לעדכן';
-    b.onclick = () => native.install(info.apk, 'הבית');
-    $('foot').after(b);
+    const box = $('selfUpdate');
+    box.hidden = info.version <= have;
+    $('selfUpdateBtn').onclick = () => native.install(apkUrl(SELF.release), SELF.name);
   }).catch(() => {});
 }
 
@@ -375,7 +390,7 @@ if (!store.get('terms', false)) {
   $('tos').hidden = false;
   $('tosOk').onclick = () => { store.set('terms', true); $('tos').hidden = true; };
 }
-window.hubResume = () => { if (!editing) drawApps(); };
+window.hubResume = () => { if (!editing) drawApps(); drawSelf(); };
 draw();
 drawSelf();
 </script>
